@@ -1,6 +1,6 @@
 # EASY-CHATGPT
 
-A small FastAPI chatbot for Week 1, Exercise 5. The browser sends the conversation to FastAPI, which calls an OpenAI-compatible provider. The context panel shows the request FastAPI sent and the token counts the provider returned.
+A small FastAPI chatbot for Week 1, Exercise 5. The browser sends the conversation to FastAPI, which calls an OpenAI-compatible provider. The context panel shows the request FastAPI sent and the token counts the provider returned. It compares input-token counts between consecutive completed turns when the provider reports both counts.
 
 ## Run with Docker Compose
 

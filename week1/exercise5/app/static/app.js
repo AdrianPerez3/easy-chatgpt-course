@@ -7,6 +7,17 @@ const MODE_HELP = {
   best: "Stream replies and attach an image when using a vision-capable model.",
 };
 
+function inputTokensOf(usage) {
+  const counts = usage ?? {};
+  return counts.prompt_tokens ?? counts.input_tokens ?? null;
+}
+
+function formatInputComparison(previous, current) {
+  const difference = current - previous;
+  const change = difference === 0 ? "no change" : `${difference > 0 ? "+" : ""}${difference}`;
+  return `Previous turn: ${previous} → ${current} (${change})`;
+}
+
 async function readEventStream(body, onEvent) {
   const reader = body.getReader();
   const decoder = new TextDecoder();
@@ -99,6 +110,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const markdown = window.markdownit?.({ html: false, breaks: true }).disable("image");
   let history = [];
   let activeTurn = null;
+  let previousInputTokens = null;
 
   function setStatus(message, error = false) {
     elements.status.textContent = message;
@@ -128,14 +140,25 @@ document.addEventListener("DOMContentLoaded", () => {
     elements.transcript.scrollTop = elements.transcript.scrollHeight;
   }
 
-  function renderUsage(usage, unavailableMessage = "The provider did not return token usage.") {
+  function renderUsage(usage, {
+    unavailableMessage = "The provider did not return token usage.",
+    previousTokens = null,
+  } = {}) {
     const counts = usage ?? {};
-    const input = counts.prompt_tokens ?? counts.input_tokens;
+    const input = inputTokensOf(counts);
     const output = counts.completion_tokens ?? counts.output_tokens;
     const total = counts.total_tokens;
     elements["input-tokens"].textContent = input ?? "—";
     elements["output-tokens"].textContent = output ?? "—";
     elements["total-tokens"].textContent = total ?? "—";
+    const compare = elements["input-compare"];
+    if (input != null && previousTokens != null) {
+      compare.textContent = formatInputComparison(previousTokens, input);
+      compare.hidden = false;
+    } else {
+      compare.textContent = "";
+      compare.hidden = true;
+    }
     elements["usage-status"].hidden = [input, output, total].some((count) => count != null);
     elements["usage-status"].textContent = unavailableMessage;
   }
@@ -166,8 +189,9 @@ document.addEventListener("DOMContentLoaded", () => {
     elements.prompt.value = "";
     elements["request-details"].open = false;
     clearImage();
+    previousInputTokens = null;
     renderRequest(null);
-    renderUsage(null, "Token usage appears when the provider returns it.");
+    renderUsage(null, { unavailableMessage: "Token usage appears when the provider returns it." });
     updateMode();
     setBusy(false);
     setStatus("Chat reset.");
@@ -248,7 +272,7 @@ document.addEventListener("DOMContentLoaded", () => {
           if (name === "context") {
             renderRequest(data.request);
             receivedContext = true;
-            renderUsage(null, "Waiting for token usage from the provider.");
+            renderUsage(null, { unavailableMessage: "Waiting for token usage from the provider." });
           } else if (name === "delta" && data.text) {
             if (!assistant.row.isConnected) {
               elements.transcript.append(assistant.row);
@@ -283,7 +307,8 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       history.push(user, { role: "assistant", content: answer });
-      renderUsage(usage);
+      renderUsage(usage, { previousTokens: previousInputTokens });
+      previousInputTokens = inputTokensOf(usage);
       elements.prompt.value = "";
       clearImage();
       setStatus("Reply complete.");

@@ -181,6 +181,7 @@ button, select {
 .usage dl div { border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; background: #f5f6ef; }
 .usage dt { color: var(--muted); font-size: .75rem; }
 .usage dd { margin: 4px 0 0; font-size: 1.3rem; font-weight: 670; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.usage .compare { color: var(--muted); font-size: .78rem; font-weight: 500; line-height: 1.4; }
 .usage .supporting { margin-top: 8px; }
 
 .context-messages { margin: 0; padding: 0; list-style: none; }
