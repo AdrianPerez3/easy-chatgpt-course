@@ -1,0 +1,15 @@
+services:
+  chat:
+    build: .
+    environment:
+      OPENAI_ENDPOINT: ${OPENAI_ENDPOINT:-http://host.docker.internal:11434/v1}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-ollama}
+      MODEL: ${MODEL:-qwen3:1.7b}
+      ASSISTANTS_FILE: /app/data/assistants.json
+    ports:
+      - '127.0.0.1:${APP_PORT:-6662}:8000'
+    volumes:
+      - assistants-data:/app/data
+
+volumes:
+  assistants-data:
