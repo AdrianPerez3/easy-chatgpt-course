@@ -1,0 +1,6 @@
+services:
+  chat:
+    build: .
+    env_file: .env
+    ports:
+      - '127.0.0.1:6661:8000'
