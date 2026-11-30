@@ -1,0 +1,44 @@
+{
+  "machine": {
+    "os": "Darwin",
+    "os_version": "27.2.1",
+    "architecture": "arm64",
+    "chip": "Apple M4 Max",
+    "unified_memory_gb": 64
+  },
+  "ollama_version": "0.16.2",
+  "primary_model": "ministral-3:14b",
+  "alternate_model": "qwen3:1.7b",
+  "runs": [
+    {
+      "case": "Direct instruction",
+      "prompt": "Explain in exactly two bullet points how to keep a laptop battery healthy. Start each bullet with a verb.",
+      "stdout": "- **Avoid** keeping your laptop plugged in continuously at 100% charge—aim to use it between **20% and 80%** for long-term battery health.\n- **Optimize** power settings by enabling battery-saving modes (e.g., reducing screen brightness, closing unused apps) and calibrating the battery periodically.\n\n"
+    },
+    {
+      "case": "Few-shot rule",
+      "prompt": "dax becomes XAD-3. spro becomes ORPS-4. Using the same rule, what does brine become? Reply with only the transformed string.",
+      "stdout": "XRNE-5\n\n"
+    },
+    {
+      "case": "Format",
+      "prompt": "Return only a valid JSON object with one key named celsius whose numeric value is the Celsius equivalent of 68 °F. Use no Markdown.",
+      "stdout": "{\"celsius\":19.44}\n\n"
+    },
+    {
+      "case": "Language",
+      "prompt": "En español, explica en una sola frase por qué el cielo se ve azul durante el día.",
+      "stdout": "El cielo se ve azul durante el día porque la atmósfera **dispersa (o esparce) más la luz azul del Sol** en todas las direcciones debido a la longitud de onda más corta de este color (efecto **Rayleigh**).\n\n"
+    },
+    {
+      "case": "Code",
+      "prompt": "Write a Python function is_even(n) that returns a bool. Output only the function code.",
+      "stdout": "```python\ndef is_even(n):\n    return n % 2 == 0\n```\n\n"
+    },
+    {
+      "case": "Verifiable arithmetic",
+      "prompt": "Calculate 37,421 × 28,963. Reply with only the decimal integer.",
+      "stdout": "1084329603\n\n"
+    }
+  ]
+}

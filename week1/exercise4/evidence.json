@@ -1,0 +1,77 @@
+{
+  "machine": {
+    "os": "Darwin",
+    "os_version": "27.2.1",
+    "architecture": "arm64",
+    "chip": "Apple M4 Max",
+    "unified_memory_gb": 64
+  },
+  "ollama_version": "0.16.2",
+  "primary_model": "ministral-3:14b",
+  "alternate_model": "qwen3:1.7b",
+  "runs": [
+    {
+      "label": "baseline",
+      "model": "ministral-3:14b",
+      "temperature": 0.7,
+      "client": "call.py",
+      "stdout": "Hello, how can I assist you briefly?\n---\nusage        : {\"completion_tokens\":10,\"prompt_tokens\":18,\"total_tokens\":28}\nfinish_reason: stop\n"
+    },
+    {
+      "label": "baseline",
+      "model": "ministral-3:14b",
+      "temperature": 0.7,
+      "client": "call.sh",
+      "stdout": "{\"id\":\"chatcmpl-305\",\"object\":\"chat.completion\",\"created\":1796050366,\"model\":\"ministral-3:14b\",\"system_fingerprint\":\"fp_ollama\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"Hello! How can I assist you today?\"},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":18,\"completion_tokens\":10,\"total_tokens\":28}}\n"
+    },
+    {
+      "label": "temperature 0.0 run 1",
+      "model": "ministral-3:14b",
+      "temperature": 0.0,
+      "client": "call.sh",
+      "stdout": "{\"id\":\"chatcmpl-930\",\"object\":\"chat.completion\",\"created\":1796050366,\"model\":\"ministral-3:14b\",\"system_fingerprint\":\"fp_ollama\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"Hello—how can I assist you today?\"},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":18,\"completion_tokens\":10,\"total_tokens\":28}}\n"
+    },
+    {
+      "label": "temperature 0.0 run 2",
+      "model": "ministral-3:14b",
+      "temperature": 0.0,
+      "client": "call.sh",
+      "stdout": "{\"id\":\"chatcmpl-901\",\"object\":\"chat.completion\",\"created\":1796050367,\"model\":\"ministral-3:14b\",\"system_fingerprint\":\"fp_ollama\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"Hello—how can I assist you today?\"},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":18,\"completion_tokens\":10,\"total_tokens\":28}}\n"
+    },
+    {
+      "label": "temperature 0.0 run 3",
+      "model": "ministral-3:14b",
+      "temperature": 0.0,
+      "client": "call.sh",
+      "stdout": "{\"id\":\"chatcmpl-337\",\"object\":\"chat.completion\",\"created\":1796050367,\"model\":\"ministral-3:14b\",\"system_fingerprint\":\"fp_ollama\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"Hello—how can I assist you today?\"},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":18,\"completion_tokens\":10,\"total_tokens\":28}}\n"
+    },
+    {
+      "label": "temperature 1.5 run 1",
+      "model": "ministral-3:14b",
+      "temperature": 1.5,
+      "client": "call.sh",
+      "stdout": "{\"id\":\"chatcmpl-528\",\"object\":\"chat.completion\",\"created\":1796050367,\"model\":\"ministral-3:14b\",\"system_fingerprint\":\"fp_ollama\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"Howdy—what can I do fast?\"},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":18,\"completion_tokens\":10,\"total_tokens\":28}}\n"
+    },
+    {
+      "label": "temperature 1.5 run 2",
+      "model": "ministral-3:14b",
+      "temperature": 1.5,
+      "client": "call.sh",
+      "stdout": "{\"id\":\"chatcmpl-732\",\"object\":\"chat.completion\",\"created\":1796050369,\"model\":\"ministral-3:14b\",\"system_fingerprint\":\"fp_ollama\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"\\\"Hello—how can I assist in less than 20 seconds?\\\" ✌️\"},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":18,\"completion_tokens\":21,\"total_tokens\":39}}\n"
+    },
+    {
+      "label": "temperature 1.5 run 3",
+      "model": "ministral-3:14b",
+      "temperature": 1.5,
+      "client": "call.sh",
+      "stdout": "{\"id\":\"chatcmpl-790\",\"object\":\"chat.completion\",\"created\":1796050369,\"model\":\"ministral-3:14b\",\"system_fingerprint\":\"fp_ollama\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"Hello! How’s your day so brief but bright?\"},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":18,\"completion_tokens\":12,\"total_tokens\":30}}\n"
+    },
+    {
+      "label": "alternate model",
+      "model": "qwen3:1.7b",
+      "temperature": 0.7,
+      "client": "call.sh",
+      "stdout": "{\"id\":\"chatcmpl-857\",\"object\":\"chat.completion\",\"created\":1796050371,\"model\":\"qwen3:1.7b\",\"system_fingerprint\":\"fp_ollama\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"Hello, how can I assist you today?\",\"reasoning\":\"Okay, the user asked to say hello in one sentence. Let me think. They want a simple greeting. Maybe \\\"Hello, how can I assist you today?\\\" That's concise and friendly. Alternatively, \\\"Hi there!\\\" is shorter but maybe too brief. The first option gives a complete sentence, which fits the one-sentence requirement. Yeah, that works.\\n\"},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":27,\"completion_tokens\":87,\"total_tokens\":114}}\n"
+    }
+  ]
+}
