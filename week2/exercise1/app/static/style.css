@@ -103,6 +103,7 @@ button, select {
 
 .field { display: grid; gap: 6px; align-content: start; }
 .field label, .document-form label { font-size: .87rem; font-weight: 650; }
+.form-title { margin-bottom: 10px; color: #365853; font-size: .95rem; font-weight: 700; letter-spacing: -.01em; }
 .assistant-form button { grid-column: 1 / -1; justify-self: start; }
 .assistant-form textarea { resize: vertical; }
 #prompt-template { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .9rem; }
@@ -122,6 +123,8 @@ button, select {
   background: #f5f6ef;
   cursor: pointer;
 }
+
+.document-form .supporting { width: 100%; }
 
 #assistant-status:not(:empty) { margin-top: 8px; }
 
@@ -270,7 +273,12 @@ button, select {
 
 @media (max-width: 560px) {
   .page-header { align-items: flex-start; flex-direction: column; gap: 12px; margin-bottom: 16px; }
+  .page-header .toolbar { width: 100%; }
   .panel-header, .transcript, .context-content, .composer, .usage { padding-left: 14px; padding-right: 14px; }
   .assistant-panel { padding-inline: 14px; }
+  .assistant-bar select { width: min(100%, 320px); }
   .assistant-form fieldset { grid-template-columns: minmax(0, 1fr); }
+  .composer-footer { flex-wrap: wrap; }
+  .composer-footer button { margin-left: auto; }
+  .usage dl { grid-template-columns: minmax(0, 1fr); }
 }

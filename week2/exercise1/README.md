@@ -4,6 +4,8 @@ Week 2, Exercise 1 extends the [Week 1 chat app](../../week1/exercise5/README.md
 
 The app fills `{context}` with the full document and `{user_input}` with the current question. The model receives the assistant’s system prompt, the prior conversation, and the newly filled message. The request inspector shows the filled message and provider-reported `prompt_tokens`. The entire document contributes to that count on each assistant turn. Selecting normal chat restores the Week 1 flow.
 
+OpenCode with Qwen3.8 Flash reviewed the integration and added upload preflight, keyboard controls, network error messages, a whole-turn history limit, and mobile layout refinements. Local Ollama with `qwen3:1.7b` answers the assistant’s questions.
+
 ## Run with Docker Desktop
 
 Start Ollama on the host and pull the model. Run `ollama serve` in a separate terminal if Ollama is installed as a CLI and its server is stopped.

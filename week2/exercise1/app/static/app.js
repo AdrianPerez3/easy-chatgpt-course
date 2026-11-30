@@ -1,6 +1,9 @@
 const IMAGE_TYPES = ["image/png", "image/jpeg", "image/webp"];
 const MAX_IMAGE_BYTES = 4 * 1024 * 1024;
+const MAX_DOCUMENT_BYTES = 64 * 1024;
+const MAX_HISTORY_MESSAGES = 61;
 const IMAGE_DATA_URL = /^data:image\/(?:png|jpeg|webp);base64,/;
+const OFFLINE_MESSAGE = "Could not reach the server. Check that the app is running and try again.";
 const MODE_HELP = {
   baseline: "Receive the complete reply when it is ready.",
   advanced: "Watch the reply appear as the model sends it.",
@@ -163,7 +166,12 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   async function requestAssistant(path, options) {
-    const response = await fetch(path, options);
+    let response;
+    try {
+      response = await fetch(path, options);
+    } catch {
+      throw new Error(OFFLINE_MESSAGE);
+    }
     const data = await response.json().catch(() => null);
     if (!response.ok) {
       const detail = data?.detail ?? data?.message;
@@ -221,7 +229,7 @@ document.addEventListener("DOMContentLoaded", () => {
       elements["assistant-form"].reset();
       toggleAssistantForm(false);
       resetChat({ focusPrompt: false, announcement: "" });
-      setAssistantStatus("Assistant created. Attach a .txt document to start chatting.");
+      setAssistantStatus("Assistant created. Attach a text file to start chatting.");
       created = true;
     } catch (error) {
       setAssistantStatus(error.message, true);
@@ -237,6 +245,15 @@ document.addEventListener("DOMContentLoaded", () => {
     const selection = selectedAssistant();
     const file = elements.document.files[0];
     if (!selection || !file || assistantBusy || activeTurn) return;
+
+    if (file.size === 0) {
+      setAssistantStatus("Choose a non-empty plain-text document.", true);
+      return;
+    }
+    if (file.size > MAX_DOCUMENT_BYTES) {
+      setAssistantStatus(`The document must be ${MAX_DOCUMENT_BYTES / 1024} KiB or smaller.`, true);
+      return;
+    }
 
     let attached = false;
     assistantBusy = true;
@@ -357,6 +374,13 @@ document.addEventListener("DOMContentLoaded", () => {
     setStatus("");
   }
 
+  function recentHistory() {
+    // The server accepts at most MAX_HISTORY_MESSAGES messages; history holds
+    // complete user/assistant pairs, so keep the newest whole turns.
+    if (history.length <= MAX_HISTORY_MESSAGES - 1) return history;
+    return history.slice(history.length - (MAX_HISTORY_MESSAGES - 1));
+  }
+
   async function submitMessage(event) {
     event.preventDefault();
     const selection = selectedAssistant();
@@ -395,7 +419,7 @@ document.addEventListener("DOMContentLoaded", () => {
       elements["chat-empty"].hidden = true;
       elements.transcript.append(userMessage.row);
       scrollChat();
-      const request = { messages: [...history, user], stream };
+      const request = { messages: [...recentHistory(), user], stream };
       if (selection) request.assistant_id = selection.id;
       const response = await fetch("/api/chat", {
         method: "POST",
@@ -470,7 +494,9 @@ document.addEventListener("DOMContentLoaded", () => {
       assistant.row.remove();
       elements["chat-empty"].hidden = history.length > 0;
       if (receivedContext) renderUsage(usage);
-      const message = error.message || "The request failed. Try again.";
+      const message = error instanceof TypeError
+        ? OFFLINE_MESSAGE
+        : error.message || "The request failed. Try again.";
       setStatus(showedPartialReply ? `The incomplete response was discarded. ${message}` : message, true);
     } finally {
       if (activeTurn === turn) {
@@ -482,6 +508,18 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   elements.composer.addEventListener("submit", submitMessage);
+  elements.prompt.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) {
+      event.preventDefault();
+      elements.composer.requestSubmit();
+    }
+  });
+  elements["assistant-form"].addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      toggleAssistantForm(false);
+      elements["new-assistant"].focus();
+    }
+  });
   elements.mode.addEventListener("change", updateMode);
   elements.image.addEventListener("change", selectImage);
   elements["remove-image"].addEventListener("click", () => {

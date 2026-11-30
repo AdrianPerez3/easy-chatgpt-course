@@ -36,10 +36,11 @@
       </div>
 
       <form id="assistant-form" class="assistant-form" hidden>
+        <h3 class="form-title">New assistant</h3>
         <fieldset id="assistant-fields">
           <div class="field">
             <label for="assistant-name">Name</label>
-            <input id="assistant-name" required>
+            <input id="assistant-name" autocomplete="off" required>
           </div>
           <div class="field">
             <label for="system-prompt">System prompt</label>
@@ -59,9 +60,10 @@ Question: {user_input}</textarea>
       </form>
 
       <form id="document-form" class="document-form" hidden>
-        <label for="document">Document</label>
-        <input id="document" type="file" accept=".txt,text/plain" required>
+        <label for="document">Document file</label>
+        <input id="document" type="file" accept=".txt,text/plain" required aria-describedby="document-help">
         <button class="button-secondary" type="submit" id="attach-document">Attach document</button>
+        <p class="supporting" id="document-help">One UTF-8 text file, up to 64 KiB. Attaching a new file clears this assistant's chat.</p>
       </form>
       <p class="status" id="assistant-status" role="status"></p>
     </section>
@@ -88,7 +90,7 @@ Question: {user_input}</textarea>
           </div>
           <div class="composer-footer">
             <p class="status" id="status" role="status"></p>
-            <button class="button-primary" type="submit" id="send">Send message</button>
+            <button class="button-primary" type="submit" id="send" title="Send with Ctrl or Command + Enter">Send message</button>
           </div>
         </form>
       </section>
