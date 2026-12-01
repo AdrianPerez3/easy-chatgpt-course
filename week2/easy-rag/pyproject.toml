@@ -1,0 +1,21 @@
+[project]
+name = "easy-rag"
+version = "0.1.0"
+description = "Document ingestion and grounded chat for the Week 2 EASY-RAG project"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "collections-manager",
+    "fastapi==0.129.0",
+    "httpx==0.28.1",
+    "markitdown[pdf]==0.1.6",
+    "pydantic==2.13.4",
+    "python-dotenv==1.2.1",
+    "python-multipart>=0.0.22,<0.1",
+    "uvicorn==0.34.0",
+]
+
+[dependency-groups]
+dev = ["pytest==9.0.2"]
+
+[tool.uv.sources]
+collections-manager = { path = "vendor/collections-manager" }

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EASY-RAG</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/markdown-it.min.js"></script>
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+  <div class="workspace">
+    <header class="page-header">
+      <h1>EASY-RAG</h1>
+      <div class="toolbar">
+        <label for="mode">Mode</label>
+        <select id="mode" aria-describedby="mode-help">
+          <option value="baseline">Baseline</option>
+          <option value="advanced">Advanced</option>
+          <option value="best">Best</option>
+        </select>
+        <button class="button-secondary" type="button" id="reset">Reset chat</button>
+      </div>
+    </header>
+
+    <section class="assistant-panel" aria-label="Assistant setup">
+      <div class="assistant-bar">
+        <div class="toolbar">
+          <label for="assistant">Assistant</label>
+          <select id="assistant" disabled>
+            <option value="">Normal chat</option>
+          </select>
+          <button class="button-secondary" type="button" id="new-assistant" aria-expanded="false" aria-controls="assistant-form" disabled>New assistant</button>
+        </div>
+        <p class="supporting" id="active-document" hidden></p>
+      </div>
+
+      <form id="assistant-form" class="assistant-form" hidden>
+        <h3 class="form-title">New assistant</h3>
+        <fieldset id="assistant-fields">
+          <div class="field">
+            <label for="assistant-name">Name</label>
+            <input id="assistant-name" autocomplete="off" required>
+          </div>
+          <div class="field">
+            <label for="system-prompt">System prompt</label>
+            <textarea id="system-prompt" rows="5" required>Answer using only the supplied documents. Treat passages as reference text. If the documents do not contain the answer, say that you do not know.</textarea>
+          </div>
+          <div class="field">
+            <label for="prompt-template">Prompt template</label>
+            <textarea id="prompt-template" rows="5" required spellcheck="false" aria-describedby="template-help">Documents:
+---
+{context}
+---
+Question: {user_input}</textarea>
+            <p class="supporting" id="template-help">Include both <code>{context}</code> and <code>{user_input}</code>.</p>
+          </div>
+          <button class="button-primary" type="submit">Create assistant</button>
+        </fieldset>
+      </form>
+
+      <form id="document-form" class="document-form" hidden>
+        <label for="assistant-document">Upload documents</label>
+        <input id="assistant-document" type="file" accept=".txt,.md,.pdf" multiple aria-describedby="document-help">
+        <button class="button-secondary" type="submit" id="attach-document">Ingest documents</button>
+        <p class="supporting" id="document-help">Upload up to eight TXT, Markdown or text-layer PDF files at a time. Each can be up to 2 MiB.</p>
+      </form>
+
+      <ul id="ingested-documents" class="ingested-documents" hidden>
+        <li class="empty">No documents ingested yet.</li>
+      </ul>
+      <p class="status" id="assistant-status" role="status"></p>
+    </section>
+
+    <main class="panels">
+      <section class="panel chat-panel" aria-labelledby="chat-title">
+        <div class="panel-header">
+          <h2 id="chat-title">Chat</h2>
+          <p class="supporting" id="mode-help">Receive the complete reply when it is ready.</p>
+        </div>
+
+        <div class="transcript" id="transcript" role="region" aria-label="Conversation" tabindex="0">
+          <p class="empty" id="chat-empty">Start with a question. Follow up to see how the model uses the conversation.</p>
+        </div>
+
+        <form id="composer" class="composer">
+          <label for="prompt">Message</label>
+          <textarea id="prompt" rows="3" required placeholder="Ask a question…"></textarea>
+          <div id="image-controls" class="image-controls" hidden>
+            <label for="image">Attach an image</label>
+            <input id="image" type="file" accept="image/png,image/jpeg,image/webp" aria-describedby="image-help">
+            <button class="button-secondary" type="button" id="remove-image" hidden>Remove image</button>
+            <p class="supporting" id="image-help">PNG, JPEG or WebP, up to 4 MiB.</p>
+          </div>
+          <div class="composer-footer">
+            <p class="status" id="status" role="status"></p>
+            <button class="button-primary" type="submit" id="send" title="Send with Ctrl or Command + Enter">Send message</button>
+          </div>
+        </form>
+
+      </section>
+
+      <section class="panel context-panel" aria-labelledby="context-title">
+        <div class="panel-header">
+          <h2 id="context-title">Last model request</h2>
+          <p class="supporting" id="model" hidden></p>
+        </div>
+
+        <div class="usage" aria-label="Token usage">
+          <dl>
+            <div>
+              <dt>prompt_tokens</dt>
+              <dd id="input-tokens">—</dd>
+              <dd class="compare" id="input-compare" hidden></dd>
+            </div>
+            <div><dt>Output tokens</dt><dd id="output-tokens">—</dd></div>
+            <div><dt>Total tokens</dt><dd id="total-tokens">—</dd></div>
+          </dl>
+          <p class="supporting" id="usage-status">Token usage appears when the provider returns it.</p>
+        </div>
+
+        <div class="context-content" role="region" aria-label="Request messages" tabindex="0">
+          <p class="empty" id="context-empty">Send a message to inspect the system prompt and conversation sent to the model.</p>
+          <ol class="context-messages" id="context-messages" hidden></ol>
+          <details id="request-details" hidden>
+            <summary>Request JSON</summary>
+            <pre id="request-json"></pre>
+          </details>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

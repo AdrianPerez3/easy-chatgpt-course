@@ -1,0 +1,11 @@
+*
+!pyproject.toml
+!uv.lock
+!app/
+!app/**
+!vendor/
+!vendor/collections-manager/
+!vendor/collections-manager/**
+**/__pycache__
+**/.env
+**/.env.*

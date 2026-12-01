@@ -1,0 +1,19 @@
+services:
+  chat:
+    build: .
+    environment:
+      OPENAI_ENDPOINT: ${OPENAI_ENDPOINT:-http://host.docker.internal:11434/v1}
+      OPENAI_API_KEY: ollama
+      MODEL: qwen3:1.7b
+      RAG_DATA_DIR: /app/data
+      RAG_CHUNK_SIZE: ${RAG_CHUNK_SIZE:-800}
+      RAG_CHUNK_OVERLAP: ${RAG_CHUNK_OVERLAP:-100}
+      RAG_TOP_K: ${RAG_TOP_K:-3}
+      RAG_THRESHOLD: ${RAG_THRESHOLD:-0.4912}
+    ports:
+      - '127.0.0.1:${APP_PORT:-6663}:8000'
+    volumes:
+      - rag-data:/app/data
+
+volumes:
+  rag-data:

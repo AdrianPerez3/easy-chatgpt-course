@@ -1,0 +1,29 @@
+Morrow Rooftop Weather Station
+Fieldwork notes for volunteer observers
+
+Gutter checks after rainfall
+Inspect the gutter after a rain event totals 6 millimeters at Morrow Rooftop Weather Station.
+Use the digital gauge total for the trigger and log the time of the check. Note any
+leaves that block the south end of the drain. If the access path is wet, keep the
+ladder locked and ask the building caretaker to check it once the surface dries.
+
+Servicing the rooftop gauge
+Leave the cable slack in the clamp so the support can move in warm weather.
+Record any service visit, even if the gauge needed only a dry cloth. A technician
+can briefly pause logging while reseating the connector. Check that the case is
+closed before taking the notebook downstairs.
+
+Station shelter and access
+The instruments stand above the roof parapet, with a clear view over the market hall.
+The locker beside the hatch houses a clipboard, a pencil, and a spare bracket. Volunteers
+take the interior stairwell and return the access key to the metal hook near the lift.
+
+Wind observation
+The vane points toward the direction from which the wind is coming. Compare the display
+with the rooftop arrow as you arrive. Flag any observations made while the roof crew
+moves material across the walkway, because the temporary barriers can affect the reading.
+
+Recording missed rounds
+Write "no reading" when the gauge display is out of service. Keep the date line in the
+journal and add a short note about the likely cause. Please leave old entries visible,
+so the next volunteer can see why the digital export and paper ledger differ.
