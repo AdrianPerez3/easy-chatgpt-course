@@ -1,0 +1,11 @@
+__pycache__/
+.venv/
+.env*
+*.json
+*.jsonl
+*.pdf
+*.log
+.playwright-mcp/
+
+*.dylib
+.ruff_cache/
