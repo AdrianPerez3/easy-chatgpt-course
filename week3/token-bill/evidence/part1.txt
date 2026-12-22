@@ -1,0 +1,58 @@
+{
+  "model": "Ministral 3 14B Instruct Q4_K_M (CPU)",
+  "runs": {
+    "baseline": [
+      {
+        "prompt_tokens": 206,
+        "answer": "The capital of France is **Paris**. No data collection or database operations are needed for this question.",
+        "requested": []
+      }
+    ],
+    "used": [
+      {
+        "prompt_tokens": 98,
+        "answer": null,
+        "requested": [
+          "get_robot_spec"
+        ],
+        "result": "Pallet Pup: top speed 2.4 m/s, 9 h battery, carries up to 600 kg, runs PupOS."
+      },
+      {
+        "prompt_tokens": 151,
+        "answer": "The **top speed** of the **Pallet Pup** is **2.4 meters per second**.",
+        "requested": []
+      }
+    ],
+    "unused": [
+      {
+        "prompt_tokens": 93,
+        "answer": "The capital of France is **Paris**.",
+        "requested": []
+      }
+    ],
+    "six": [
+      {
+        "prompt_tokens": 468,
+        "answer": "The capital of France is **Paris**.",
+        "requested": []
+      }
+    ],
+    "control": [
+      {
+        "prompt_tokens": 10,
+        "answer": "The capital of France is **Paris**.",
+        "requested": []
+      }
+    ]
+  },
+  "first": {
+    "baseline": 206,
+    "used": 98,
+    "unused": 93,
+    "six": 468,
+    "control": 10
+  },
+  "added_five": 375,
+  "estimate_10x50": 229000,
+  "backend": "Direct local inference, greedy decoding, GGUF BPE, no default system prompt. Count the input IDs passed into the first forward pass."
+}
